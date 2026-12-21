@@ -118,14 +118,15 @@ td.sel,td.sel:focus{outline:3px solid #d9480f;outline-offset:-3px;background:#ff
 #mTabs{align-items:flex-end;gap:2px;padding:4px 6px 0;border:0;border-bottom:2px solid #2b4a7a;border-radius:0;margin-bottom:8px}
 #mTabs button.mt{flex:none;font-size:13px;padding:4px 12px;border:1px solid #b9c2d0;border-bottom:0;border-radius:6px 6px 0 0;background:#e9edf3;color:#445;margin-bottom:-2px;line-height:1.3}
 #mTabs button.mt.on{background:#fff;color:#2b4a7a;font-weight:bold;border-color:#2b4a7a;border-bottom:2px solid #fff}
-#mTabs button#mWarnAdd{flex:none;margin-left:auto;align-self:center;margin-bottom:4px;font-size:13px;padding:4px 10px;border:1px solid #8e1b1b;background:#c62828;color:#fff;border-radius:4px;font-weight:bold}
+#mTabs button#mDel{flex:none;margin-left:auto;align-self:center;margin-bottom:4px;font-size:13px;padding:4px 10px;border:1px solid #0d47a1;background:#1565c0;color:#fff;border-radius:4px;font-weight:bold}
+#mTabs button#mWarnAdd{flex:none;margin-left:4px;align-self:center;margin-bottom:4px;font-size:13px;padding:4px 10px;border:1px solid #8e1b1b;background:#c62828;color:#fff;border-radius:4px;font-weight:bold}
 #mTbl th.gw{padding:4px 0;font-size:12px;white-space:nowrap}
 body.hbOn #mTabs{top:51px}
 #mTbl.tp .gw,#mTbl.tw .gp{display:none}
 #mTbl input[readonly]{background:#f3f5f8;color:#667}
 #mTbl input.c4,#mTbl input.c5,#mTbl input.c6{padding:4px 2px;font-size:12px}
 #mTbl button.mh,#mTbl button.md{padding:3px 5px;font-size:13px;white-space:nowrap}
-#mTbl button.md{background:#c62828;border-color:#8e1b1b;color:#fff}
+#mTbl button.md{background:#1565c0;border-color:#0d47a1;color:#fff}
 @media screen{body.memOpen #sumBox,body.memOpen #tabs,body.memOpen #swapbar,body.memOpen #stage,body.memOpen #ov{display:none!important}}
 @media print{#memView,#pwDlg{display:none!important}}
 </style></head><body>
@@ -175,7 +176,6 @@ body.hbOn #mTabs{top:51px}
   <div class="hint" id="mSrcInfo" title="지금 조편성·회원명부·출석 변화에 쓰이는 명단의 출처입니다." style="margin-top:4px">명단을 불러오는 중...</div>
   <div class="row" style="margin-top:6px">
    <button id="mAdd" title="표 맨 아래에 빈 행을 추가합니다.">행 추가</button>
-   <button id="mDel" title="체크한 행을 삭제합니다. 삭제 전에 확인 창이 나옵니다.">선택행 삭제</button>
    <button id="mUndo" title="표를 처음 불러온 값(시트 또는 내장 명단)으로 되돌립니다. 저장한 뒤에도 처음 불러온 값으로 되돌릴 수 있으며, 시트에는 저장해야 반영됩니다.">수정취소</button>
    <button class="pri" id="mSave" title="편집 암호를 확인한 뒤 이름 가나다순으로 정렬해 구글 시트에 저장합니다.">저장</button>
    <button id="mRestore" title="시트에 보관된 백업(최근 100개)을 선택하여 복구·삭제하거나 백업일시를 변경합니다. 복구는 표에만 적용되며 '저장'을 눌러야 확정되고, 삭제와 백업일시 변경은 편집 암호가 필요합니다.">백업본 관리</button>
@@ -189,7 +189,7 @@ body.hbOn #mTabs{top:51px}
   </div>
   <div id="mWarn"></div>
  </div>
- <div id="mTabs" role="group" aria-label="회원명부 열 전환"><button id="mTabP" class="mt on" aria-pressed="true" title="참가횟수·메모와 행 삭제 버튼을 보여줍니다(평소 쓰는 화면).">참가횟수</button><button id="mTabW" class="mt" aria-pressed="false" title="경고횟수·경고일자·경고사유를 보여줍니다.">경고</button><button id="mWarnAdd" title="경고를 추가합니다. 이름·경고일자·경고사유를 입력하는 팝업이 열립니다.">경고 추가</button></div>
+ <div id="mTabs" role="group" aria-label="회원명부 열 전환"><button id="mTabP" class="mt on" aria-pressed="true" title="참가횟수·메모와 행 삭제 버튼을 보여줍니다(평소 쓰는 화면).">참가횟수</button><button id="mTabW" class="mt" aria-pressed="false" title="경고횟수·경고일자·경고사유를 보여줍니다.">경고</button><button id="mDel" title="체크한 행을 삭제합니다. 삭제 전에 확인 창이 나옵니다.">선택행 삭제</button><button id="mWarnAdd" title="경고를 추가합니다. 이름·경고일자·경고사유를 입력하는 팝업이 열립니다.">경고 추가</button></div>
 <div class="hint" id="mTabNote" style="display:none;margin:-4px 0 6px">경고횟수는 0~9 숫자 한 자리, 경고일자는 2026-12-20 형식(년-월-일)으로 입력합니다. 고친 내용은 저장해야 시트에 반영됩니다.</div>
 <div class="box" style="overflow:auto"><table id="mTbl" class="tp"><colgroup><col style="width:5%"><col style="width:6%"><col style="width:20%"><col style="width:10%"><col class="gp" style="width:12%"><col class="gp" style="width:29%"><col class="gp" style="width:18%"><col class="gw" style="width:8%"><col class="gw" style="width:27%"><col class="gw" style="width:24%"></colgroup><thead><tr><th><input type="checkbox" id="mAll" title="전체 선택/해제"></th><th>번호</th><th data-c="0" title="이름순으로 정렬합니다(다시 누르면 오름/내림 전환).">이름<span class="sa"></span></th><th data-c="1" title="부수순으로 정렬합니다(다시 누르면 오름/내림 전환).">부수<span class="sa"></span></th><th class="gp" data-c="2" title="참가횟수순으로 정렬합니다(다시 누르면 오름/내림 전환).">참가횟수<span class="sa"></span></th><th class="gp" data-c="3" title="메모순으로 정렬합니다(다시 누르면 오름/내림 전환).">메모<span class="sa"></span></th><th class="gp"></th><th class="gw" data-c="4" title="경고횟수순으로 정렬합니다(다시 누르면 오름/내림 전환).">횟수<span class="sa"></span></th><th class="gw" data-c="5" title="경고일자순으로 정렬합니다(다시 누르면 오름/내림 전환).">경고일자<span class="sa"></span></th><th class="gw">경고사유</th></tr></thead><tbody id="mBody"></tbody></table></div>
 </div>
@@ -553,12 +553,13 @@ function diffNames(cur,base){
  if(c.ex.length!==b.ex.length)out=out.concat(c.ex.length>b.ex.length?c.ex:b.ex);
  return out;
 }
-function memDelSel(){
+function memDelSel(one){/* one=행(<tr>)이면 그 행만, 아니면(선택행 삭제 버튼) 체크한 행 */
  if(memSaving)return;
- const trs=[...document.querySelectorAll('#mBody tr')].filter(tr=>tr.querySelector('.mck').checked);
+ const row=one instanceof HTMLTableRowElement;
+ const trs=row?[one]:[...document.querySelectorAll('#mBody tr')].filter(tr=>tr.querySelector('.mck').checked);
  if(!trs.length){memGuide('삭제할 행을 먼저 체크하세요.');return;}
  const nm=trs.map(tr=>tr.querySelector('.c0').value.trim()||'(이름 없음)');
- if(!confirm('선택한 '+trs.length+'명을 삭제합니다.\n'+listNames(nm)+'\n\n삭제하시겠습니까?'))return;
+ if(!confirm((row?'':'선택한 ')+trs.length+'명을 삭제합니다.\n'+listNames(nm)+'\n\n삭제하시겠습니까?'))return;
  clearGuide();trs.forEach(tr=>tr.remove());memDirty=true;syncAll();
  $('mInfo').textContent=trs.length+'명을 삭제했습니다. 저장해야 시트에 반영됩니다.';
 }
@@ -1553,7 +1554,7 @@ $('smStop').addEventListener('click',()=>{const o=smSt();if(o.busy){o.stop=true;
 $('smExp').addEventListener('click',smExport);
 $('smRep').addEventListener('click',smApply);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('smDlg').style.display==='block'&&$('pwDlg').style.display!=='block')smHide();});
-$('mBody').addEventListener('click',e=>{const b=e.target.closest('button.md');if(b){b.closest('tr').remove();memDirty=true;syncAll();}});
+$('mBody').addEventListener('click',e=>{const b=e.target.closest('button.md');if(b)memDelSel(b.closest('tr'));});
 $('mBody').addEventListener('click',e=>{const b=e.target.closest('button.mh');if(b)mhOpen(b.closest('tr'));});
 $('pwOk').addEventListener('click',pwSubmit);
 $('pwNo').addEventListener('click',pwClose);
@@ -2128,7 +2129,8 @@ const HIST=[
   "- 교체: 내장zip 의 CSV 를 파일명 날짜 오름차순으로 시트에 저장해 현행과 백업을 기존 규칙대로 다시 만듦(가장 과거 데이터부터 100개 초과분 제외, 이름 중복 CSV 제외, 직전과 같은 내용은 건너뜀, 경고 칼럼이 없는 구버전 CSV 도 호환). 교체 전 확인 창과 편집 암호가 필요하고, 교체 전 현재 시트 zip 내보내기(기본 켬), 진행 표시와 중단, 교체 후 화면 자동 갱신 제공(Apps Script 수정 없음)",
   "- 시트 사용 시 '출석 변화' 구간 일시가 한 칸 밀려 보이던 오류 수정(현행은 최근 저장 일시, 각 백업은 그 내용을 저장했던 일시, 가장 오래된 백업은 '최초 백업본'으로 표시)",
   "", "v1.21  개인 이력",
-  "- 회원명부의 각 행에 '이력' 버튼 추가('삭제' 왼쪽), '삭제' 버튼은 빨간색으로 변경",
+  "- 회원명부의 각 행에 '이력' 버튼 추가('삭제' 왼쪽), '삭제' 버튼은 파란색으로 변경하고 누르면 확인 창 표시",
+  "- '선택행 삭제' 버튼을 '경고 추가' 버튼 왼쪽으로 옮기고 파란색으로 변경",
   "- '이력'을 누르면 그 사람의 참가 이력을 현재분기·전분기·전전분기 탭으로 표시(구간별 참가 횟수와 누적, 저장 전 수정분 포함, 시트·내장zip 공통, TXT·이미지·JSON 내보내기)",
   "- 경고가 있는 회원은 모든 탭 끝에 경고 횟수·일자·사유 표시"
 ].join('\n');
